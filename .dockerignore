@@ -1,0 +1,28 @@
+# Keep the build context small and the image reproducible. Without this,
+# `COPY . .` drags the host's node_modules into the builder and overwrites the
+# ones installed for the target platform — which is how a native module built
+# for Windows ends up inside a Linux image.
+node_modules
+.next
+out
+build
+var
+coverage
+playwright-report
+test-results
+
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md
+npm-debug.log*
+*.log
+.DS_Store
+.vscode
+.idea

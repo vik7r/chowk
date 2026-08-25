@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+build/
+.env
+.env.local
+.env*.local
+*.log
+.DS_Store
+coverage/
+playwright-report/
+test-results/
+.vercel
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Uploaded product images. User content, not source. The location is set by
+# UPLOAD_DIR; this is the default for local development.
+var/
