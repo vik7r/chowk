@@ -277,6 +277,22 @@
 
   .glass-strong { background: var(--glass-strong); }
 
+  /* ============================================================== popovers
+     Menus, dropdowns and the typeahead panel.
+
+     Deliberately NOT glass. A pane that lets the page through is fine when it
+     sits over a background; a menu floats over arbitrary content, and at 62%
+     alpha the words behind it collide with the words inside it. Readability
+     wins over the effect here, so this is opaque. */
+
+  .popover {
+    background: var(--paper-raised);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--elev-4);
+  }
+
+
   /* Kept for the components written against the old system. */
   .frosted {
     background: var(--glass);

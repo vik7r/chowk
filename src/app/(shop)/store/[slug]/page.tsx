@@ -99,7 +99,12 @@ export default async function StorePage({
               </span>
             )}
 
-            <div className="min-w-0 flex-1">
+            {/* basis, not just flex-1: with min-w-0 this column will shrink to
+                nothing rather than trigger the wrap, which on a phone squeezed
+                the shop's name into an 85px ribbon one word wide. A basis wide
+                enough to be worth reading forces "Call shop" onto its own row
+                instead. */}
+            <div className="min-w-0 flex-1 basis-[13rem]">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-[1.75rem] leading-tight sm:text-[2rem]">{store.name}</h1>
                 {store.isOpen ? (

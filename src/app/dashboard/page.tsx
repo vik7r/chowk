@@ -69,9 +69,9 @@ export default async function DashboardPage() {
               note={formatPaise(overview.allTime.payoutPaise) + " earned"} />
       </dl>
 
-      <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+      <div className="grid min-w-0 gap-6 xl:grid-cols-[1.4fr_1fr]">
         {/* ----------------------------------------------------- the queue */}
-        <Reveal>
+        <Reveal className="min-w-0">
           <section className="card overflow-hidden">
             <div className="flex items-center gap-2 border-b p-4"
                  style={{ borderColor: "var(--line)", background: "var(--paper-sunken)" }}>
@@ -140,7 +140,7 @@ export default async function DashboardPage() {
           </section>
         </Reveal>
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Reveal delay={80}>
             <RevenueChart days={revenue} />
           </Reveal>

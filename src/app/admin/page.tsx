@@ -37,7 +37,7 @@ export default async function AdminPage() {
               note={`${overview.stores} shops registered`} />
       </dl>
 
-      <div className="grid gap-6 xl:grid-cols-[1.35fr_1fr]">
+      <div className="grid min-w-0 gap-6 xl:grid-cols-[1.35fr_1fr]">
         {/* ------------------------------------------------ approval queue */}
         <Reveal>
           <section className="card overflow-hidden">
@@ -88,7 +88,7 @@ export default async function AdminPage() {
           </section>
         </Reveal>
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           {/* ----------------------------------------------- retailer mix */}
           <Reveal delay={80}>
             <section className="card p-5">

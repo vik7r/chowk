@@ -67,8 +67,7 @@ export function AccountMenu({ actor }: { actor: Actor }) {
             onClick={() => setOpen(false)}
           />
           <div
-            className="glass rise absolute right-0 top-[calc(100%+0.5rem)] z-50 w-60 p-2"
-            style={{ boxShadow: "var(--elev-4)" }}
+            className="popover rise fixed inset-x-3 top-[calc(var(--header-h)+0.5rem)] z-50 max-h-[calc(100dvh-var(--header-h)-1.5rem)] overflow-y-auto p-2 sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+0.5rem)] sm:max-h-none sm:overflow-visible sm:w-60"
             role="menu"
           >
             <div className="flex items-center gap-2.5 px-2 py-2">

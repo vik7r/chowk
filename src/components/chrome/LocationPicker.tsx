@@ -69,8 +69,7 @@ export function LocationPicker({ current }: { current: SavedLocation }) {
           />
 
           <div
-            className="glass rise absolute right-0 top-[calc(100%+0.5rem)] z-50 w-72 p-2"
-            style={{ boxShadow: "var(--elev-4)" }}
+            className="popover rise fixed inset-x-3 top-[calc(var(--header-h)+0.5rem)] z-50 max-h-[calc(100dvh-var(--header-h)-1.5rem)] overflow-y-auto p-2 sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+0.5rem)] sm:max-h-none sm:overflow-visible sm:w-72"
             role="listbox"
           >
             <button

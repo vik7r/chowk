@@ -30,13 +30,17 @@ export function RevenueChart({ days }: { days: Day[] }) {
       </div>
 
       {/* items-stretch, not items-end: the columns have to fill the 160px for
-          the bars' percentage heights to resolve against anything at all. */}
-      <div className="mt-6 flex h-40 items-stretch gap-1.5">
+          the bars' percentage heights to resolve against anything at all.
+          min-w-0 on the columns: a flex item defaults to min-width:auto, so
+          fourteen of them refuse to shrink below their date labels and force
+          the whole card — and the grid column holding it — past the width of
+          a phone. */}
+      <div className="mt-6 flex h-40 items-stretch gap-1 sm:gap-1.5">
         {days.map((day) => {
           const height = Math.max((day.revenuePaise / peak) * 100, 2);
           const empty = day.revenuePaise === 0;
           return (
-            <div key={day.date} className="group flex flex-1 flex-col items-center gap-2">
+            <div key={day.date} className="group flex min-w-0 flex-1 flex-col items-center gap-2">
               <div className="flex w-full flex-1 items-end">
                 <div
                   className="w-full rounded-t-[5px] transition-all duration-500"
@@ -49,7 +53,10 @@ export function RevenueChart({ days }: { days: Day[] }) {
                   title={`${new Date(day.date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} — ${formatPaise(day.revenuePaise)} across ${day.orders} orders`}
                 />
               </div>
-              <span className="num text-[0.625rem]" style={{ color: "var(--ink-faint)" }}>
+              <span
+                className="num overflow-hidden text-[0.625rem] leading-none"
+                style={{ color: "var(--ink-faint)" }}
+              >
                 {new Date(day.date).getDate()}
               </span>
             </div>

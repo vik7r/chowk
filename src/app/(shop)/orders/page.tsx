@@ -59,7 +59,7 @@ export default async function OrdersPage() {
           <div className="rule-fade mt-3" />
           <div className="mt-5 grid gap-4 lg:grid-cols-2">
             {live.map((order, index) => (
-              <Reveal key={order.id} delay={index * 50}>
+              <Reveal key={order.id} delay={index * 50} className="min-w-0">
                 <OrderRow order={order} emphasis />
               </Reveal>
             ))}
@@ -73,7 +73,7 @@ export default async function OrdersPage() {
           <div className="rule-fade mt-3" />
           <div className="mt-5 grid gap-3">
             {past.map((order, index) => (
-              <Reveal key={order.id} delay={Math.min(index, 8) * 35}>
+              <Reveal key={order.id} delay={Math.min(index, 8) * 35} className="min-w-0">
                 <OrderRow order={order} />
               </Reveal>
             ))}
@@ -107,8 +107,11 @@ function OrderRow({ order, emphasis = false }: { order: OrderSummary; emphasis?:
       </span>
 
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="truncate text-[0.9375rem] font-semibold">{order.store.name}</span>
+        {/* min-w-0 on both the row and the truncating span: a flex item
+            defaults to min-width:auto, so "Matunga Fresh Produce" refuses to
+            ellipsis and stretches the whole card past the width of a phone. */}
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <span className="min-w-0 truncate text-[0.9375rem] font-semibold">{order.store.name}</span>
           <span className={`badge ${tone}`}>{statusLabel(status)}</span>
         </div>
         <p className="num mt-0.5 truncate text-xs" style={{ color: "var(--ink-faint)" }}>

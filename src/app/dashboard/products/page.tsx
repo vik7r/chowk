@@ -65,7 +65,67 @@ export default async function DashboardProductsPage({
           </Link>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Below md the table becomes a stacked list. An eight-column
+            catalogue in a 341px scroller technically works, but it buries
+            the stock control — the most-used control on this screen — two
+            swipes to the right. */}
+        <ul className="divide-y md:hidden" style={{ borderColor: "var(--line)" }}>
+          {products.map((product) => (
+            <li key={product.id} className="p-4">
+              <div className="flex items-start gap-3">
+                <div className="h-12 w-12 shrink-0">
+                  <ProductThumb product={product} size={96} emojiScale={0.5} />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <Link
+                    href={`/dashboard/products/${product.id}`}
+                    className="block truncate text-[0.9375rem] font-medium hover:underline"
+                  >
+                    {product.name}
+                  </Link>
+                  <p className="num truncate text-xs" style={{ color: "var(--ink-faint)" }}>
+                    {product.brand ? `${product.brand} · ` : ""}{product.unitLabel}
+                    {" · "}{product.store.name}
+                  </p>
+                  <p className="num mt-1 text-sm font-semibold">
+                    {formatPaise(product.pricePaise)}
+                    {product.comparePaise && product.comparePaise > product.pricePaise && (
+                      <span className="num strike ml-1.5 text-xs">
+                        {formatPaise(product.comparePaise)}
+                      </span>
+                    )}
+                  </p>
+                </div>
+
+                <VisibilityToggle productId={product.id} isActive={product.isActive} />
+              </div>
+
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                <span className="num text-xs" style={{ color: "var(--ink-muted)" }}>
+                  <span
+                    className={`badge ${
+                      product.available === 0 ? "badge-out"
+                      : product.inventory && product.available <= product.inventory.lowStockAt ? "badge-low"
+                      : "badge-open"
+                    }`}
+                  >
+                    <span className="num">{product.available}</span> available
+                  </span>
+                  <span className="ml-2">{product.inventory?.onHand ?? 0} on hand</span>
+                </span>
+
+                <StockControl
+                  productId={product.id}
+                  onHand={product.inventory?.onHand ?? 0}
+                  reserved={product.inventory?.reserved ?? 0}
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="hidden overflow-x-auto md:block">
           <table className="table">
             <thead>
               <tr>

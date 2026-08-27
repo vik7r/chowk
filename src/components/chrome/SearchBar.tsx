@@ -107,8 +107,7 @@ export function SearchBar({ className, autoFocus = false }: { className?: string
 
       {open && term.trim().length >= 2 && (
         <div
-          className="glass rise absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 overflow-hidden p-1.5"
-          style={{ boxShadow: "var(--elev-4)" }}
+          className="popover rise absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 overflow-hidden p-1.5"
         >
           {!hasResults && !loading && (
             <p className="px-3 py-6 text-center text-sm" style={{ color: "var(--ink-muted)" }}>
