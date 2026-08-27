@@ -647,6 +647,36 @@
     animation: halo 2.4s var(--ease) infinite;
   }
 
+  /* ======================================================== product cards
+     The price row's constraint is the width of the card, not the width of
+     the window — and those move in opposite directions, because the grids
+     add a column at the same breakpoints. At 640px the shelf goes to three
+     columns and each card gets *narrower*, which is precisely where a
+     viewport-keyed rule put the price and the button back on one line and
+     clipped the MRP off the end.
+
+     So the card is a container and the row asks it directly. The price row
+     itself wraps, so the MRP can never be cut off even when space is tight —
+     which is what lets this threshold stay generous enough that ordinary
+     desktop cards still put the price and the button on one line. */
+
+  .product-card { container-type: inline-size; }
+
+  .product-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  @container (min-width: 13rem) {
+    .product-actions {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+
   /* ========================================================= product tiles
      A product with no photo still gets a deliberate tile: its emoji on a
      tint derived from its id. Both gradients arrive as custom properties

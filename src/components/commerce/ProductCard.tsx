@@ -59,7 +59,10 @@ export function ProductCard({
   return (
     <article
       id={`product-${product.id}`}
-      className={cn("card spatial group flex flex-col overflow-hidden", highlighted && "ring-2")}
+      className={cn(
+        "card product-card spatial group flex flex-col overflow-hidden",
+        highlighted && "ring-2",
+      )}
       style={highlighted ? { boxShadow: "var(--glow-signal)" } : undefined}
     >
       <Conditional href={href} className="relative block aspect-square overflow-hidden"
@@ -121,12 +124,21 @@ export function ProductCard({
           </p>
         )}
 
-        <div className="mt-auto flex items-end justify-between gap-2 pt-3">
+        {/* Stacks or sits side by side depending on how wide THIS card is —
+            see .product-actions. Keyed to the viewport it broke at 640px,
+            where the grid gains a third column and the card gets narrower. */}
+        <div className="product-actions mt-auto pt-3">
           <div className="min-w-0">
-            <Money paise={product.pricePaise} className="text-base font-semibold" />
-            {product.comparePaise && product.comparePaise > product.pricePaise && (
-              <span className="num ml-1.5 text-xs strike">{formatPaise(product.comparePaise)}</span>
-            )}
+            {/* flex-wrap rather than a margin: JSX strips the whitespace
+                between two adjacent spans, so the price and the MRP had no
+                break opportunity at all and simply overflowed on a 320px
+                phone. A wrapping row can always fall to a second line. */}
+            <div className="flex flex-wrap items-baseline gap-x-1.5">
+              <Money paise={product.pricePaise} className="text-base font-semibold" />
+              {product.comparePaise && product.comparePaise > product.pricePaise && (
+                <span className="num text-xs strike">{formatPaise(product.comparePaise)}</span>
+              )}
+            </div>
             {hasOptions && (
               <span className="block text-[0.6875rem]" style={{ color: "var(--ink-faint)" }}>
                 from

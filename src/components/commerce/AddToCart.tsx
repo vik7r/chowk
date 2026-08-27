@@ -73,6 +73,14 @@ export function AddToCart({
   const state = (want: Status) =>
     status === want ? "in" : want === "done" ? "waiting" : "out";
 
+  // Card-sized buttons share a 164px row with a price and an MRP.
+  const compact = size === "sm";
+
+  const spokenLabel =
+    status === "busy" ? "Adding to basket"
+    : status === "done" ? "Added to basket"
+    : label;
+
   return (
     <div className={cn("flex flex-col items-stretch", className)}>
       <button
@@ -92,20 +100,26 @@ export function AddToCart({
             ? { color: "var(--fresh)", borderColor: "var(--fresh)" }
             : undefined
         }
+        aria-label={spokenLabel}
         aria-live="polite"
       >
+        {/* The three states are stacked in one grid cell, so the widest one
+            sizes the button — at "sm" that made every card button as wide as
+            "In basket" and squeezed the price and MRP beside it out of view.
+            Compact buttons therefore confirm with the tick alone; the word is
+            still announced through aria-label. */}
         <span className="swap">
           <span data-state={state("idle")} aria-hidden={status !== "idle"}>
-            <Plus size={size === "sm" ? 14 : 15} />
+            <Plus size={compact ? 14 : 15} />
             {label}
           </span>
           <span data-state={state("busy")} aria-hidden={status !== "busy"}>
-            <Loader2 size={size === "sm" ? 14 : 15} className="animate-spin" />
-            Adding
+            <Loader2 size={compact ? 14 : 15} className="animate-spin" />
+            {compact ? "" : "Adding"}
           </span>
           <span data-state={state("done")} aria-hidden={status !== "done"}>
-            <Check size={size === "sm" ? 14 : 15} />
-            In basket
+            <Check size={compact ? 14 : 15} />
+            {compact ? "" : "In basket"}
           </span>
         </span>
       </button>
